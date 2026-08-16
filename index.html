@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hours Ahead</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Karla:wght@300;400;500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground:#101E19;
+    --gold:#E8B25C;
+    --blush:#E4877E;
+    --sage:#A8C0A6;
+    --pale:#EFE7D6;
+    --dim:rgba(239,231,214,.52);
+    --hair:rgba(168,192,166,.22);
+    --serif:"Fraunces",Georgia,serif;
+    --sans:"Karla",system-ui,sans-serif;
+    --mono:"DM Mono",ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:radial-gradient(120% 70% at 50% 0%, #1D3327 0%, var(--ground) 58%, #0B1712 100%);
+    background-attachment:fixed;
+    color:var(--pale);
+    font-family:var(--sans);
+    font-weight:300;
+    line-height:1.5;
+    min-height:100dvh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:44px 22px calc(44px + env(safe-area-inset-bottom));
+  }
+  .wrap{width:100%;max-width:540px}
+
+  .eyebrow{
+    font-family:var(--mono);font-size:11px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--sage);
+  }
+  .greeting{
+    font-family:var(--serif);font-weight:300;font-size:clamp(23px,6.4vw,30px);
+    font-variation-settings:"SOFT" 40,"WONK" 1;
+    line-height:1.2;margin-top:10px;
+  }
+  .greeting em{font-style:italic;color:var(--gold)}
+
+  .hero{margin:40px 0 14px;text-align:center}
+  .count{
+    font-family:var(--serif);font-weight:400;
+    font-variation-settings:"opsz" 144,"SOFT" 100,"WONK" 1;
+    font-size:clamp(56px,17vw,96px);
+    letter-spacing:-.015em;line-height:1;
+    color:var(--gold);
+    font-variant-numeric:tabular-nums lining-nums;
+    text-shadow:0 0 44px rgba(232,178,92,.22);
+  }
+  .count-unit{
+    margin-top:14px;font-family:var(--mono);font-size:11px;
+    letter-spacing:.16em;text-transform:uppercase;color:rgba(232,178,92,.7);
+  }
+  .units{
+    display:flex;justify-content:center;gap:36px;margin-top:34px;
+    padding-top:26px;border-top:1px solid var(--hair);
+  }
+  .unit{min-width:74px}
+  .unit b{
+    display:block;font-family:var(--serif);font-weight:400;
+    font-variation-settings:"opsz" 60,"SOFT" 100,"WONK" 1;
+    font-size:clamp(26px,7.5vw,34px);line-height:1;color:var(--pale);
+    font-variant-numeric:tabular-nums lining-nums;
+  }
+  .unit span{
+    display:block;margin-top:8px;font-family:var(--mono);font-size:10.5px;
+    letter-spacing:.12em;text-transform:uppercase;color:rgba(239,231,214,.42);
+  }
+
+  .band-sec{margin-top:46px;padding-top:26px;border-top:1px solid var(--hair)}
+  .band-sec .band{margin-top:16px}
+  .band{display:flex;height:56px;margin-top:16px;border-radius:4px;overflow:hidden;border:1px solid var(--hair)}
+  .lived{
+    background:
+      repeating-linear-gradient(135deg,rgba(168,192,166,.20) 0 2px,transparent 2px 7px),
+      rgba(168,192,166,.10);
+  }
+  .ahead{background:linear-gradient(150deg,rgba(232,178,92,.30),rgba(228,135,126,.22));flex:1}
+  .band-marks{
+    display:flex;margin-top:10px;font-family:var(--mono);
+    font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+  }
+  .band-marks .m-l{color:var(--sage)}
+  .band-marks .m-r{color:var(--gold);margin-left:auto;text-align:right}
+  .band-marks b{
+    display:block;font-family:var(--sans);font-weight:400;font-size:12.5px;
+    letter-spacing:.02em;margin-top:3px;color:var(--pale);text-transform:none;
+  }
+  .band-note{margin-top:18px;font-size:14.5px;color:var(--dim)}
+  .band-note strong{color:var(--pale);font-weight:400}
+
+  .memento{
+    margin-top:46px;padding-top:26px;border-top:1px solid var(--hair);
+  }
+  .tag{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--sage);
+  }
+  .memento .line{
+    font-family:var(--serif);font-style:normal;font-weight:300;
+    font-variation-settings:"SOFT" 40,"WONK" 1;
+    font-size:clamp(23px,6.4vw,30px);line-height:1.25;
+    color:var(--pale);margin-top:16px;
+  }
+  .memento .line b{font-weight:300;color:var(--gold)}
+
+  footer{
+    margin-top:34px;
+    font-size:13px;color:rgba(239,231,214,.4);line-height:1.6;
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="eyebrow" id="today">&mdash;</p>
+    <h1 class="greeting"><span id="hello">Good morning, Laura.</span><br>You have <em id="whole">&mdash;</em> hours left.</h1>
+  </header>
+
+  <section class="hero">
+    <div class="count" id="count">&mdash;</div>
+    <p class="count-unit">hours</p>
+    <div class="units">
+      <div class="unit"><b id="mins">&mdash;</b><span>minutes</span></div>
+      <div class="unit"><b id="secs">&mdash;</b><span>seconds</span></div>
+    </div>
+  </section>
+
+  <section class="memento">
+    <p class="tag">Memento mori</p>
+    <p class="line">You will die. <b id="savor">&mdash;</b> Be here for it.</p>
+  </section>
+
+  <section class="band-sec">
+    <p class="tag">Pars maior restat</p>
+    <div class="band" role="img" aria-label="Proportion of hours lived compared to hours ahead">
+      <div class="lived" id="livedSeg"></div>
+      <div class="ahead"></div>
+    </div>
+    <div class="band-marks">
+      <span class="m-l">Gathered<b id="livedNum">&mdash;</b></span>
+      <span class="m-r">Ahead<b id="aheadNum">&mdash;</b></span>
+    </div>
+    <p class="band-note" id="ratio">&mdash;</p>
+  </section>
+
+  <footer>
+    Counting to 17 November 2073, your 80th birthday.
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  // Born 17 Nov 1993. Change the 8 below to anchor to your actual hour of birth.
+  var BIRTH  = new Date(1993, 10, 17, 8, 0, 0);
+  var TARGET = new Date(2073, 10, 17, 8, 0, 0);
+  var MS_H = 3600000;
+
+  var $ = function(id){ return document.getElementById(id); };
+  var fmt = new Intl.NumberFormat('en-US');
+
+  function tick(){
+    var now = new Date();
+    var aheadH = (TARGET - now) / MS_H;
+    var livedH = (now - BIRTH) / MS_H;
+
+    $("today").textContent = now.toLocaleDateString(undefined,{weekday:"long", day:"numeric", month:"long"});
+    $("count").textContent = fmt.format(Math.floor(aheadH));
+    $("whole").textContent = fmt.format(Math.floor(aheadH));
+
+    $("livedNum").textContent = fmt.format(Math.floor(livedH)) + " h";
+    $("aheadNum").textContent = fmt.format(Math.floor(aheadH)) + " h";
+
+    var pct = livedH / (livedH + aheadH) * 100;
+    $("livedSeg").style.flex = "0 0 " + pct.toFixed(2) + "%";
+
+    var more = aheadH - livedH;
+    $("ratio").innerHTML = more > 0
+      ? "You still have <strong>" + fmt.format(Math.floor(more)) + " more hours ahead than behind</strong>. The larger part of this line has not happened yet."
+      : "You are past the midpoint by <strong>" + fmt.format(Math.abs(Math.floor(more))) + " hours</strong> \u2014 which means most of the practice is remembering, and you have plenty to remember.";
+
+    var h = now.getHours();
+    var part = h < 12 ? "morning" : h < 17 ? "afternoon" : h < 21 ? "evening" : "night";
+    $("hello").textContent = (h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : h < 21 ? "Good evening" : "Still up") + ", Laura.";
+    $("savor").textContent = "This " + now.toLocaleDateString(undefined,{weekday:"long"}) + " " + part +
+      " is one of the hours you are counting.";
+
+    var totalSec = Math.max(0, Math.floor((TARGET - now) / 1000));
+    $("mins").textContent = String(Math.floor(totalSec / 60) % 60).padStart(2,"0");
+    $("secs").textContent = String(totalSec % 60).padStart(2,"0");
+  }
+
+  tick();
+  setInterval(tick, 1000);
+})();
+</script>
+</body>
+</html>
